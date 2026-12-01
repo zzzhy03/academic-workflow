@@ -1,9 +1,9 @@
 {
   "name": "academic-workflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Reusable academic writing and figure-design workflows for AI agents.",
+  "description": "Reusable academic writing, figure-design, and presentation workflows for AI agents.",
   "license": "MIT",
   "engines": {
     "node": ">=22.20.0"

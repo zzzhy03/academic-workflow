@@ -1,14 +1,19 @@
 # Academic Workflow
 
-将真实学术工作中的经验提炼为可复用的 AI agent skills，帮助论文与图稿更准确、清楚、
-易读，同时减少重复解释和不必要的记录负担。欢迎通过 Issues 和 Pull Requests 提出建议。
+将真实学术工作中的经验提炼为可复用的 AI agent skills，帮助论文、图稿与学术报告更准确、
+清楚、易读，同时减少重复解释和不必要的记录负担。欢迎通过 Issues 和 Pull Requests 提出建议。
 
 [English](README.md) · [贡献说明](CONTRIBUTING.md) · [Releases](https://github.com/zzzhy03/academic-workflow/releases)
 
 ## 已有 skills
 
-- [academic-paper-writing](skills/academic-paper-writing/SKILL.md)：写作、数据与表格核对、一致性、协作编译及终稿检查。
+- [academic-paper-writing](skills/academic-paper-writing/SKILL.md)：论文结构、语言与标点、数学和算法表达、证据解释、结果表格及终稿检查。
 - [academic-diagram-design](skills/academic-diagram-design/SKILL.md)：可编辑学术示意图、紧凑排版、素材管理及导出检查。作图时可通过 `--with-openpencil` 安装 OpenPencil 官方 skill、CLI/MCP 并配置客户端；桌面应用请按[官方说明](https://github.com/open-pencil/open-pencil)另行安装。
+
+- [academic-presentations](skills/academic-presentations/SKILL.md)：研究报告、slides 内容、讲述要点、演讲准备和学术 poster。
+
+写作与报告指导参考 Justin Zobel 的 *Writing for Computer Science* 第三版，相关参考文档
+标明章节和页码，并结合任务情境整理判断方法与自拟示例。
 
 ## 三种安装方式
 
@@ -36,13 +41,13 @@ curl -fsSL https://github.com/zzzhy03/academic-workflow/releases/latest/download
 | 命令或参数 | 用途 | 可选项或示例 |
 |---|---|---|
 | `install / update` | 安装或更新，默认 install；update 保留旧目录备份 | `install`、`update` |
-| `--skill NAME` | 选择 skill，可重复指定 | `academic-paper-writing`、`academic-diagram-design` |
+| `--skill NAME` | 选择 skill，可重复指定 | `academic-paper-writing`、`academic-diagram-design`、`academic-presentations` |
 | `--all` | 安装全部学术 skills，默认行为 | `--all` |
 | `--agent TARGET` | 选择客户端；auto 自动识别，all 安装到两者 | `auto`（默认）、`all`、`codex`、`claude-code` |
 | `--global` | 全局安装，默认行为 | `--global` |
 | `--project` | 安装到当前项目 | `--project` |
 | `--dest DIRECTORY` | 沿用已有或自定义安装目录 | `--dest "$HOME/.agents/skills"` |
-| `--version TAG` | 选择正式版本 | `latest`（默认）、`v0.3.0` |
+| `--version TAG` | 选择正式版本 | `latest`（默认）、`v0.4.0` |
 | `--with-openpencil` | 同时安装作图所需的官方 skill、CLI/MCP，并注册客户端 | `--with-openpencil` |
 | `--mcp-root DIRECTORY` | OpenPencil 可访问的作图目录，默认当前目录 | `--mcp-root "$PWD"` |
 | `--list` | 查看学术 skill 列表，不安装 | `--list` |
@@ -78,7 +83,7 @@ npx --yes --package=git+https://github.com/zzzhy03/academic-workflow.git academi
 | 命令或参数 | 用途 | 可选项或示例 |
 |---|---|---|
 | `install / update` | 安装或更新，默认 install | `install`、`update` |
-| `--skill NAME` | 选择 skill，可重复指定 | `academic-paper-writing`、`academic-diagram-design` |
+| `--skill NAME` | 选择 skill，可重复指定 | `academic-paper-writing`、`academic-diagram-design`、`academic-presentations` |
 | `--all` | 安装全部学术 skills，默认行为 | `--all` |
 | `--agent TARGET` | 自动识别或指定客户端 | `auto`（默认）、`all`、`codex`、`claude-code` |
 | `--global` | 全局安装，默认行为 | `--global` |
@@ -106,10 +111,10 @@ Skills CLI 从 Git 仓库安装，Bash 从正式 Release 安装；两种方式�
 | 触发条件 | 执行内容 | 结果 |
 |---|---|---|
 | push 到 main 或提交 PR | 格式和引用检查、安装测试、打包 | Actions 构建产物 |
-| 推送版本标签，例如 v0.3.0 | 再次检查并核对版本号，再打包 | 公开 GitHub Release |
+| 推送版本标签，例如 v0.4.0 | 再次检查并核对版本号，再打包 | 公开 GitHub Release |
 
-当前 Release 提供源码、两个独立 skill ZIP、一个合集 ZIP，以及 `install.sh`。
-源码下载由 GitHub 自动提供；安装所需的技能列表和 ZIP 校验信息包含在脚本中。
+每次构建为各 skill 生成独立 ZIP，并提供合集 ZIP 和 `install.sh`。
+发布 Release 时，源码下载由 GitHub 自动提供，安装所需的技能列表和 ZIP 校验信息包含在脚本中。
 本地保存不会自动上传，推送 main 才触发 CI，版本标签才触发正式发布。
 
 ## 维护与贡献

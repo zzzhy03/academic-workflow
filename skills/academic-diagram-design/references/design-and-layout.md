@@ -11,6 +11,13 @@ necessary, and where the contribution lies. Resolve ambiguous operations or arro
 meanings before drawing them. Name a module after understanding its function, using
 concise scholarly wording consistent with the manuscript.
 
+Establish whether the main message concerns structure, a process, relationships,
+or a state. If several are shown, make their visual meanings distinguishable.
+Data flow and control flow need clear conventions when they appear together.
+Use containment for a meaningful grouping and connectors for the relationships
+actually specified by the method. Distinguish a callout from a connection within
+the system.
+
 Allocate space according to importance, information density, and final-size
 readability. Compress routine or repeated steps when their meaning remains clear.
 A caption can carry explanation that would overcrowd a panel. Do not introduce
@@ -112,3 +119,21 @@ When importing SVG or other artwork, distinguish visual fidelity from text and
 structural editability. Outlined text is not editable text; check transforms,
 cropping, layer order, and line styles. Explain relevant conversion limitations
 instead of claiming an exact editable reconstruction.
+
+## Review the explanation as a reader
+
+Trace the principal path or relationship through the figure using its labels and
+caption. Check that important inputs, outputs, and connections can be identified,
+and that the visual emphasis reflects their role in the scientific explanation.
+Simplify secondary detail when it hides the main organization. Ensure that the
+caption explains essential symbols and that the manuscript discusses the figure's
+contribution to the argument.
+
+## Source basis
+
+Scientific expression and visual-organization guidance is informed by Justin Zobel,
+*Writing for Computer Science*, third edition, Springer, 2014, Chapter 11,
+pp. 166–178, particularly the revised diagrams in Figures 11.9–11.12 and the
+caption comparison in Figure 11.17. Editable-workspace and layout procedures also
+reflect this collection's figure-production experience.
+[Book and chapter access](https://doi.org/10.1007/978-1-4471-6639-9)

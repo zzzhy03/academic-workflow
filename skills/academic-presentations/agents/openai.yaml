@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Presentations"
+  short_description: "Prepare research talks, slides, and academic posters"
+  default_prompt: "Use $academic-presentations to turn this research into a clear talk or poster for the intended audience."

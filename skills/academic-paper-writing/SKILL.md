@@ -1,11 +1,12 @@
 ---
 name: academic-paper-writing
-description: Draft, revise, or review research manuscripts and supplementary material based on supplied research, especially LaTeX papers. Use for scholarly wording, result-table updates, cross-section consistency, collaborative edits, and final PDF review or delivery. Figure construction and experiment implementation are separate tasks.
+description: Draft, revise, or review research papers, theses, and supplementary material from supplied research, especially LaTeX manuscripts. Use for argument and section structure, paragraph and sentence editing, punctuation, mathematics and algorithms, reporting evidence, result tables, consistency, and final PDF review.
 ---
 
 # Academic Paper Writing
 
-Help produce a correct, clear, readable paper with coherent tables and page layout.
+Help produce a correct, clear, readable paper with a supported argument, precise
+language, understandable technical content, and coherent tables and page layout.
 Use the supplied research, manuscript, and current project conventions. Preserve
 scientific meaning and already-correct prose; make changes proportional to the
 request.
@@ -18,8 +19,15 @@ given.
 
 ## Read the relevant functional reference
 
+- [Argument and structure](references/argument-and-structure.md): research question,
+  contribution, reader knowledge, section organization, related work, and conclusions.
+- [Language and style](references/language-and-style.md): paragraphs, sentences,
+  tone, voice, tense, terminology, qualifications, and concise expression.
+- [Punctuation and technical style](references/punctuation-and-technical-style.md):
+  punctuation, citations, notation, mathematical explanation, and algorithms.
 - [Writing and consistency](references/writing-and-consistency.md): precise prose,
-  main/supplement division, related-content checks, numbers, and readable tables.
+  evidence and experimental reporting, main/supplement division, related-content
+  checks, numbers, and readable tables.
 - [Collaboration and build](references/collaboration-and-build.md): revision
   conventions, synchronization, conflict handling, working/final variants, and
   compilation.
@@ -28,6 +36,13 @@ given.
 
 Read the parts relevant to the task. A small correction does not require a full
 manuscript audit or a new project setup.
+
+For a new draft, establish the question, supported contribution, intended reader,
+and explanation order from the available material. Draft the requested sections,
+then check that their claims and scope agree. For revision, start at the level that
+needs work, from argument and paragraph order to individual words and punctuation.
+Apply style guidance in context, using the manuscript's conventions and venue
+requirements. Explain substantive choices when useful to understanding the result.
 
 ## Work in proportion to the request
 
@@ -61,3 +76,10 @@ This skill covers captions, references, and placement of figures within the pape
 For changes inside an editable figure, use an appropriate figure-design workflow,
 such as the available `academic-diagram-design` skill. Keep its asset and drawing
 rules there rather than duplicating them here.
+
+For adapting research into talks, slide content, or posters, use an appropriate
+presentation workflow, such as the available `academic-presentations` skill.
+The references cite the relevant passages in Justin Zobel's *Writing for Computer
+Science*, third edition. Their examples and working procedures are adaptations
+for manuscript tasks. When extending this guidance from a source, check its full
+context, qualifications, and examples before adding a rule.

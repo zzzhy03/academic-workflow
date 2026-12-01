@@ -3,6 +3,9 @@
 Use this reference while drafting a passage, making a focused revision, or updating
 results. Full-manuscript review is covered in
 [Review and delivery](review-and-delivery.md).
+For sentence-level expression, use [Language and style](language-and-style.md).
+For formulas, algorithms, and punctuation, use
+[Punctuation and technical style](punctuation-and-technical-style.md).
 
 ## Describe the actual operation clearly
 
@@ -79,6 +82,63 @@ Passing consistency checks is not proof that the original experimental computati
 was correct. Ask for raw data only when it is needed to settle a material issue,
 not as a prerequisite for every table edit.
 
+## Report experimental evidence clearly
+
+Explain what question each experiment addresses and how the measured property
+relates to that question. Give the information needed to assess the comparison
+and reproduce the relevant conditions, using existing records and materials.
+Depending on the claim, this may include the following.
+
+- The choice and implementation of baselines, and whether the compared systems
+  perform the same task under comparable conditions.
+- Data sources, volume, preparation, sampling, and limitations relevant to the
+  intended application or population.
+- How parameters were chosen and how the evaluation relates to the data used for
+  development or tuning.
+- Hardware, software, resource limits, and measurement procedures that affect the
+  result being reported.
+- For human assessments, the task, instructions, participant selection, and handling
+  of bias or disagreement that the study actually used.
+- The data, code, settings, and supplementary descriptions needed to trace the
+  reported outcome.
+
+Explain the main observation, connect it to the evidence, and state its implication
+for the question. Separate measured outcomes from proposed explanations through
+precise wording. A gain in an aggregate score needs further support before it can
+be attributed to a particular component. Discuss plausible alternative explanations
+when they affect the conclusion, including implementation quality, resources,
+data differences, and interactions among components.
+
+Inspect surprising outcomes against relevant bounds, expected trends, and the
+measurement process. Explain anomalies when evidence permits, and identify
+unresolved behavior that limits the interpretation. Report failures and exceptions
+that materially affect the main claim. A negative experiment supports conclusions
+within the scope and sensitivity of the test.
+
+## Explain aggregation and uncertainty
+
+Identify what a reported summary combines, such as examples, repeated runs,
+data splits, participants, or different tasks. Choose a summary that expresses
+the property under discussion. A mean can hide skew, outliers, or distinct groups
+that need separate explanation or a distribution plot.
+
+State the meaning of reported variation or intervals, the number of observations
+or runs, and relevant sources of variability. Standard deviation, standard error,
+and a confidence interval communicate different properties. Check that the label,
+calculation, and interpretation agree.
+
+When a statistical test supports a claim, report the comparison and method used,
+with the assumptions and design information needed to interpret it. Match wording
+about significance to the actual analysis. An inconclusive test leaves uncertainty
+about the difference. Claims of equivalence require suitable evidence. Discuss the
+magnitude of the observed effect and its relevance alongside any test result.
+Consult appropriate methodological sources when selecting or checking a specific
+test, threshold, or sample-size calculation.
+
+Repeated measurement can reveal random variability. Systematic effects require
+examining the experimental conditions. Keep reported precision consistent with the
+measurement and the variability, while preserving enough detail to compare results.
+
 ## Make result tables easy to read
 
 Use native LaTeX tables by default for manuscript results. Preserve an existing
@@ -97,3 +157,31 @@ that clarify the comparisons.
 
 After values or structure change, recheck emphasis and the associated prose.
 Use the final PDF to confirm the table fits and remains readable.
+
+## Use figures and captions as evidence
+
+Choose a table when exact values or structured comparisons are important. A plot
+can clarify trends, distributions, or trade-offs. A short statement may be sufficient
+for a simple result. Select displays for the information they contribute to the
+argument and explain their important findings in the text.
+
+Label quantities, units, conditions, and any uncertainty marks. Keep comparable
+panels consistent where that enables direct comparison. Choose scales that show
+the relevant behavior, and disclose transformations or truncated axes when they
+affect interpretation. Connect plotted points only when that connection has a
+meaning. Explain sorting or aggregation used to reveal a pattern.
+
+Captions should identify the objects or comparisons, explain essential symbols,
+and provide conditions needed to read the display. The accompanying text should
+interpret the evidence and its significance. Verify that both match the current
+figure and that references lead to the intended result.
+
+## Source basis
+
+Evidence and display guidance is adapted from Justin Zobel, *Writing for Computer
+Science*, third edition, Springer, 2014, Chapter 4, pp. 38–44, Chapter 11,
+pp. 157–178, Chapter 14, pp. 198–215, and Chapter 15, pp. 217–236. Numerical
+verification and manuscript consistency procedures also reflect this collection's
+existing workflow. Check calculations and technical assumptions directly when
+applying an example from any source.
+[Book and chapter access](https://doi.org/10.1007/978-1-4471-6639-9)

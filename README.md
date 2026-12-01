@@ -1,14 +1,20 @@
 # Academic Workflow
 
-Reusable academic workflows for AI agents, refined through manuscript writing and
-figure production. Suggestions, issues, and pull requests are welcome.
+Reusable academic workflows for AI agents, refined through manuscript writing,
+figure production, and research presentations. Suggestions, issues, and pull requests are welcome.
 
 [简体中文](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/zzzhy03/academic-workflow/releases)
 
 ## Available skills
 
-- [academic-paper-writing](skills/academic-paper-writing/SKILL.md): scholarly writing, result tables, consistency, collaborative builds, and final review.
+- [academic-paper-writing](skills/academic-paper-writing/SKILL.md): manuscript structure, language and punctuation, mathematical and algorithmic exposition, evidence, result tables, and final review.
 - [academic-diagram-design](skills/academic-diagram-design/SKILL.md): editable conceptual figures, compact layout, assets, and publication exports. When using OpenPencil for drawing, `--with-openpencil` adds its official skill, CLI/MCP, and client configuration; install the desktop application separately using the [official instructions](https://github.com/open-pencil/open-pencil).
+
+- [academic-presentations](skills/academic-presentations/SKILL.md): research talks, slide content, speaker notes, delivery preparation, and academic posters.
+
+Writing and presentation guidance draws on Justin Zobel's *Writing for Computer
+Science*, third edition. Relevant references give chapter and page citations,
+with context-sensitive adaptations and original examples.
 
 ## Installation methods
 
@@ -37,13 +43,13 @@ To pass arguments, append `-s --` after `bash`, followed by the command or optio
 | Command or option | Purpose | Choices or example |
 | --- | --- | --- |
 | `install / update` | Install or update; default install. Update retains previous directories as backups | `install`, `update` |
-| `--skill NAME` | Select a skill; repeat for several | `academic-paper-writing`, `academic-diagram-design` |
+| `--skill NAME` | Select a skill; repeat for several | `academic-paper-writing`, `academic-diagram-design`, `academic-presentations` |
 | `--all` | Install all academic skills, the default | `--all` |
 | `--agent TARGET` | Detect or select clients; all targets both | `auto` (default), `all`, `codex`, `claude-code` |
 | `--global` | User-wide installation, the default | `--global` |
 | `--project` | Install under the current project | `--project` |
 | `--dest DIRECTORY` | Use an existing/custom installation directory | `--dest "$HOME/.agents/skills"` |
-| `--version TAG` | Select a published version | `latest` (default), `v0.3.0` |
+| `--version TAG` | Select a published version | `latest` (default), `v0.4.0` |
 | `--with-openpencil` | Add the official drawing skill, CLI/MCP, and client registration | `--with-openpencil` |
 | `--mcp-root DIRECTORY` | Directory OpenPencil may access; default current directory | `--mcp-root "$PWD"` |
 | `--list` | List academic skills without installing | `--list` |
@@ -83,7 +89,7 @@ These options apply to that enhanced entry point:
 | Command or option | Purpose | Choices or example |
 | --- | --- | --- |
 | `install / update` | Install or update; default install | `install`, `update` |
-| `--skill NAME` | Select a skill; repeat for several | `academic-paper-writing`, `academic-diagram-design` |
+| `--skill NAME` | Select a skill; repeat for several | `academic-paper-writing`, `academic-diagram-design`, `academic-presentations` |
 | `--all` | Install all academic skills, the default | `--all` |
 | `--agent TARGET` | Detect or select clients | `auto` (default), `all`, `codex`, `claude-code` |
 | `--global` | User-wide installation, the default | `--global` |
@@ -112,10 +118,10 @@ Two workflows share [scripts/build.py](scripts/build.py):
 | Trigger | Work | Output |
 | --- | --- | --- |
 | PR or push to main | Format/reference checks, installer tests, packaging | CI artifacts |
-| A version tag such as v0.3.0 | Repeat checks, verify the version, package | Public GitHub Release |
+| A version tag such as v0.4.0 | Repeat checks, verify the version, package | Public GitHub Release |
 
-Current releases provide source code, two individual skill ZIPs, one collection ZIP,
-and `install.sh`. GitHub supplies the source downloads automatically; the installer
+Each build produces one ZIP per skill, one collection ZIP, and `install.sh`.
+GitHub supplies source downloads when a release is published. The installer
 contains its skill list and ZIP verification data.
 Local saves do not upload automatically. Main pushes start CI; version tags publish releases.
 

@@ -1,5 +1,6 @@
 """Exercise the real Bash installer against local release fixtures, without network or HOME changes."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -10,8 +11,10 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE_TAG = 'v' + json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 WRITING = 'academic-paper-writing'
 DRAWING = 'academic-diagram-design'
+PRESENTATIONS = 'academic-presentations'
 
 
 @unittest.skipIf(os.name == 'nt', 'The shell installer targets macOS/Linux; Windows uses ZIP or Skills CLI.')
@@ -45,7 +48,7 @@ class ShellInstallerTests(unittest.TestCase):
             + 'from urllib.parse import urlsplit\n'
             + 'args=sys.argv[1:]; url=args[-1]\n'
             + 'if url.endswith("/releases/latest"):\n'
-            + ' print("https://github.com/zzzhy03/academic-workflow/releases/tag/v0.3.0",end="");sys.exit(0)\n'
+            + f' print("https://github.com/zzzhy03/academic-workflow/releases/tag/{RELEASE_TAG}",end="");sys.exit(0)\n'
             + 'source=Path(os.environ["ACADEMIC_TEST_RELEASE"])/Path(urlsplit(url).path).name\n'
             + 'if not source.is_file():sys.exit(22)\n'
             + 'target=Path(args[args.index("--output")+1]);shutil.copyfile(source,target)\n',
@@ -91,19 +94,21 @@ class ShellInstallerTests(unittest.TestCase):
 
     def test_multiple_selection_and_spaces(self):
         result = self.run_installer('--dest', str(self.destination), '--skill', WRITING,
-                                    '--skill', DRAWING, '--skill', WRITING, '--version', 'v0.3.0')
+                                    '--skill', DRAWING, '--skill', WRITING, '--version', RELEASE_TAG)
         self.assert_ok(result)
         self.assertEqual(sorted(p.name for p in self.destination.iterdir()), sorted([WRITING, DRAWING]))
 
     def test_default_all_for_codex_project(self):
         self.assert_ok(self.run_installer('--agent', 'codex', '--project'))
-        for name in [WRITING, DRAWING]:
-            self.assertTrue((self.work / '.agents/skills' / name / 'SKILL.md').is_file())
+        for name in [WRITING, DRAWING, PRESENTATIONS]:
+            target = self.work / '.agents/skills' / name / 'SKILL.md'
+            self.assertEqual(target.read_bytes(), (ROOT / 'skills' / name / 'SKILL.md').read_bytes())
+        self.assertTrue((self.work / '.agents/skills' / PRESENTATIONS / 'references/posters.md').is_file())
 
     def test_catalog_and_dry_run_do_not_create_install_directory(self):
         result = self.run_installer('--list')
         self.assert_ok(result)
-        self.assertEqual(set(result.stdout.splitlines()), {WRITING, DRAWING})
+        self.assertEqual(set(result.stdout.splitlines()), {WRITING, DRAWING, PRESENTATIONS})
         self.assert_ok(self.run_installer('--dest', str(self.destination), '--dry-run'))
         self.assertFalse(self.destination.exists())
 
@@ -190,7 +195,6 @@ class ShellInstallerTests(unittest.TestCase):
             + 'with open(os.environ["ACADEMIC_SETUP_CALLS"],"a") as f: f.write(json.dumps(sys.argv[2:])+"\\n")\n', encoding='utf-8')
         node.chmod(0o755)
         self.assert_ok(self.run_installer('--agent', 'all', '--project', '--skill', DRAWING, '--with-openpencil'))
-        import json
         rows=[json.loads(line) for line in calls.read_text().splitlines()]
         self.assertEqual(len(rows),2)
         self.assertIn('--check',rows[0])
@@ -203,8 +207,8 @@ class ShellInstallerTests(unittest.TestCase):
     def test_requested_version_loads_its_matching_installer(self):
         text=(self.release/'install.sh').read_text(encoding='utf-8')
         old=self.root/'older-installer.sh'
-        old.write_text(text.replace('release_version=v0.3.0','release_version=v0.2.9'),encoding='utf-8')
-        result=subprocess.run(['/bin/bash',str(old),'--version','v0.3.0','--dest',str(self.destination),'--skill',WRITING],
+        old.write_text(text.replace(f'release_version={RELEASE_TAG}','release_version=v0.0.0'),encoding='utf-8')
+        result=subprocess.run(['/bin/bash',str(old),'--version',RELEASE_TAG,'--dest',str(self.destination),'--skill',WRITING],
             cwd=self.work,env=self.environment,capture_output=True,text=True,timeout=30)
         self.assert_ok(result)
         self.assertTrue((self.destination/WRITING/'SKILL.md').exists())
