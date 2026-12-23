@@ -39,6 +39,13 @@ Review tables for readable comparisons. Make quantitative units and comparison
 conditions clear. Use consistent symbols and visual treatment for the same
 concepts, and direct emphasis toward the contribution and its support.
 
+Check the poster at two distances. From the aisle, the main evidence and reading
+order should stand out. Up close, readers should be able to interpret short math
+labels without a speaker. Match the paper's mathematical glyphs and indices,
+define unfamiliar symbols nearby, and retain equations that explain a key result.
+Use panel backgrounds or borders where they clarify grouping. If every section
+looks like an equally prominent card, simplify the framing around secondary text.
+
 Keep the poster visually inviting through legibility, spacing, and relevant
 illustrations. Rework crowded content by improving selection and arrangement.
 Retain usable text and figure sources in the requested editable format when that

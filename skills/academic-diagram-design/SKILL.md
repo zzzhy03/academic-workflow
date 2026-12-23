@@ -9,6 +9,10 @@ Create scientifically faithful, editable figures that are clear at their final
 size in the paper. Use the user's explanation, manuscript, and supplied materials
 as the basis for meaning. Inspect implementation code when the user requests it.
 
+Let the scientific question guide the layout and visual emphasis. Match mathematical
+labels to the manuscript. Prefer a short symbol or a visible relationship when
+that conveys the idea more clearly than a full equation.
+
 The central layout goal is to give meaningful content as much of the available
 paper space as practical. Crop unnecessary background, tighten composition, and
 preserve complete subjects, legibility, and meaningful separation.

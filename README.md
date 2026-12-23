@@ -49,7 +49,7 @@ To pass arguments, append `-s --` after `bash`, followed by the command or optio
 | `--global` | User-wide installation, the default | `--global` |
 | `--project` | Install under the current project | `--project` |
 | `--dest DIRECTORY` | Use an existing/custom installation directory | `--dest "$HOME/.agents/skills"` |
-| `--version TAG` | Select a published version | `latest` (default), `v0.4.0` |
+| `--version TAG` | Select a published version | `latest` (default), `v0.4.1` |
 | `--with-openpencil` | Add the official drawing skill, CLI/MCP, and client registration | `--with-openpencil` |
 | `--mcp-root DIRECTORY` | Directory OpenPencil may access; default current directory | `--mcp-root "$PWD"` |
 | `--list` | List academic skills without installing | `--list` |
@@ -118,7 +118,7 @@ Two workflows share [scripts/build.py](scripts/build.py):
 | Trigger | Work | Output |
 | --- | --- | --- |
 | PR or push to main | Format/reference checks, installer tests, packaging | CI artifacts |
-| A version tag such as v0.4.0 | Repeat checks, verify the version, package | Public GitHub Release |
+| A version tag such as v0.4.1 | Repeat checks, verify the version, package | Public GitHub Release |
 
 Each build produces one ZIP per skill, one collection ZIP, and `install.sh`.
 GitHub supplies source downloads when a release is published. The installer

@@ -52,6 +52,10 @@ size. Focus on what could undermine this figure:
 - **Meaning:** entities, labels, directions, decisions, repetitions, and groupings
   agree with the supplied explanation and manuscript. The caption and panel
   references describe the actual figure.
+- **Notation and emphasis:** compare the exported symbols with the paper, including
+  accents, indices, and distinctions such as bold versus regular letters. Check
+  that the eye follows the intended relationship and that framing or decoration
+  does not compete with it.
 - **Occupancy and alignment:** subjects are complete and proportional; image gaps,
   label distances, panel padding, and outer margins do not waste avoidable space.
   No text, arrowhead, or image is clipped, covered, or unintentionally misaligned.

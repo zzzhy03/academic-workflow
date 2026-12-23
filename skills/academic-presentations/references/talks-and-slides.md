@@ -75,6 +75,12 @@ Use a consistent visual hierarchy, sufficient contrast, and clear spacing. Asses
 legibility in the actual rendered output and intended medium. Choose font sizes,
 colors, and backgrounds for the supplied template and viewing conditions.
 
+Let the current explanation guide the layout. For example, highlight the active
+branch of a diagram as you discuss it. Repeated cards and decorative headers can
+draw attention away from that branch. Keep the paper's mathematical distinctions
+in properly typeset labels. If an equation is central, introduce its terms in
+speaking order and check that indices and accents survive projection.
+
 Animation can explain a dynamic process or a sequence of changes. Check that it
 improves understanding and remains manageable during delivery. Revealing text
 point by point can constrain the speaker and prevent listeners from previewing the

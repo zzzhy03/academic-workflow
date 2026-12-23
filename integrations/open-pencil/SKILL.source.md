@@ -290,6 +290,26 @@ Read [Design authoring](references/design-authoring.md) before creating or modif
 
 Use the `render` tool for JSX strings. Use only the APIs exposed by the installed `eval` environment; native library exports are not automatically scripting globals. The connected server's `get_codegen_prompt` provides its version's codegen and authoring guidance.
 
+## Mathematical labels
+
+Start with editable text. Compare a short sample with the rendered manuscript
+before applying a font across the figure. For example, try STIX Two Math when
+available and choose the intended Unicode characters (𝐹, 𝐅, 𝑭, ℱ). A math font
+alone does not interpret LaTeX commands or select the right variant.
+
+For simple indices, try supported OpenType subscript or superscript features
+or suitable Unicode glyphs. Coverage varies by font and editor version. For a
+short suffix such as the upright “rec” in a loss label, a smaller text layer
+aligned below the baseline and grouped with the base can work. Avoid piecing
+together a long expression or mixing raised and ordinary letters within one index.
+
+Reopen the saved file and inspect the actual export at final size for missing
+glyphs, substitutions, accent placement, and baseline shifts. If an essential
+label still cannot be reproduced faithfully, render it with the manuscript's
+LaTeX definitions and import an outlined SVG. Keep the source expression and
+required macros with the design. Group the paths and identify them as outlines
+so future edits can regenerate the label.
+
 ## Tips
 
 - Omit the file path to work with the document open in the running OpenPencil editor.

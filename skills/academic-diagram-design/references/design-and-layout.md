@@ -40,6 +40,16 @@ Use separate panels when they make distinctions such as training versus inferenc
 clearer. Give each panel a specific job and keep its reading order consistent with
 the caption. Share labels or legends where repetition would waste space.
 
+Treat these compositions as examples. Even for the same architecture, a figure
+about fusion may align the branches at their meeting point, while a figure about
+supervision may emphasize which outputs each loss compares.
+
+Use spacing, alignment, and contrast to guide the eye. A tinted region can tie
+related steps together. Repeated cards, header bars, badges, or shadows can make
+every step look equally important or suggest clickable controls. Try removing
+those treatments and keep what improves grouping, reading order, or visual
+balance. Apply the same judgment to concept sketches.
+
 ## Explore a visual direction when useful
 
 When the scientific structure is clear but the composition or style remains
@@ -95,14 +105,40 @@ labels close to body-text size; use roughly **0.5–2 times the body-text size**
 adjustable range for secondary labels through prominent headings. The lower end
 must still be readable. This is not a requirement to use either extreme.
 
+Compute the canvas-to-print scale before sizing labels (target paper width
+divided by artboard width) so the chosen editor point or pixel sizes match the
+intended printed body-text scale from the first draft. Prefer a typeface
+compatible with the manuscript's publication style over default UI sans-serifs
+when both remain legible at final size.
+
 Keep peer labels consistent in font, size, weight, capitalization, and notation.
 Use actual glyph appearance to compare figures; identical editor font sizes do not
 guarantee identical printed size after scaling. Check subscripts and edge labels
 as well as headings.
 
+Distinguish prose labels from mathematical notation. Before drawing a variable,
+check its definition, any custom macros, and the rendered manuscript when available.
+Match the actual glyphs, case, weight, slant, accents, and indices. For example,
+`F_i`, `\mathbf{F}_i`, and `\mathcal{F}_i` can denote different objects. Use proper
+math typography and avoid simulating a symbol by styling an ordinary capital.
+Where the paper is silent, follow nearby notation and avoid inventing distinctions.
+
+Ask what the reader needs from an equation. In an overview, show which two
+outputs a reconstruction loss compares and label it `\mathcal{L}_{\mathrm{rec}}`
+if that is the paper's notation. Leave its expansion in the text. Keep an
+expression when the operation itself explains the contribution, and give it
+enough room to read.
+
 Use consistent visual treatment for the same semantic role. Keep arrows direct,
 their endpoints clear, and their direction faithful to the method. Assign a meaning
 to differences such as solid and dashed lines. Avoid decorative connectors.
+
+Reuse the manuscript's exact module names, symbols, and section numbers rather
+than inventing informal shorthand or interface prompts. Keep schematic
+primitives faithful to the actual representation (for example, straight
+segments rather than smoothed curves for polylines) and draw equivalent
+geometric elements—such as vertices, anchors, or endpoints—with one consistent
+visual convention across the figure.
 
 Use a small, coherent palette with sufficient contrast. Support essential color
 distinctions with labels, shape, or another cue when needed. Icons should help

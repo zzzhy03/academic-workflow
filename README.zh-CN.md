@@ -47,7 +47,7 @@ curl -fsSL https://github.com/zzzhy03/academic-workflow/releases/latest/download
 | `--global` | 全局安装，默认行为 | `--global` |
 | `--project` | 安装到当前项目 | `--project` |
 | `--dest DIRECTORY` | 沿用已有或自定义安装目录 | `--dest "$HOME/.agents/skills"` |
-| `--version TAG` | 选择正式版本 | `latest`（默认）、`v0.4.0` |
+| `--version TAG` | 选择正式版本 | `latest`（默认）、`v0.4.1` |
 | `--with-openpencil` | 同时安装作图所需的官方 skill、CLI/MCP，并注册客户端 | `--with-openpencil` |
 | `--mcp-root DIRECTORY` | OpenPencil 可访问的作图目录，默认当前目录 | `--mcp-root "$PWD"` |
 | `--list` | 查看学术 skill 列表，不安装 | `--list` |
@@ -111,7 +111,7 @@ Skills CLI 从 Git 仓库安装，Bash 从正式 Release 安装；两种方式�
 | 触发条件 | 执行内容 | 结果 |
 |---|---|---|
 | push 到 main 或提交 PR | 格式和引用检查、安装测试、打包 | Actions 构建产物 |
-| 推送版本标签，例如 v0.4.0 | 再次检查并核对版本号，再打包 | 公开 GitHub Release |
+| 推送版本标签，例如 v0.4.1 | 再次检查并核对版本号，再打包 | 公开 GitHub Release |
 
 每次构建为各 skill 生成独立 ZIP，并提供合集 ZIP 和 `install.sh`。
 发布 Release 时，源码下载由 GitHub 自动提供，安装所需的技能列表和 ZIP 校验信息包含在脚本中。
